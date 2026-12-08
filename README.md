@@ -207,11 +207,12 @@ Use a **File secret**, not a Text secret. The private key remains local until th
 1. Go to **Infrastructure → Inventories → + New Inventory**.
 2. Set **Name** to `IaCM Ansible Tidbit Inventory`.
 3. Select **Static**, then **Create**.
-4. On the **Hosts** tab, create a group named `linux`.
-5. Add a host with the address printed by the setup script and assign it to `linux`:
+4. On the **Hosts** tab, select **+ New Host**. In **Host Configuration**, enter the address printed by the setup script:
    ```text
    iacm-ansible-target.iacm-ansible-tidbit.svc
    ```
+   Leave **Select groups (optional)** empty; this field only assigns existing groups and cannot create one. Select **Apply Changes**.
+5. Back on the **Hosts** tab, select **+ New Group** in the Groups/left panel. Set **Group name** to `linux`, select the host you just created under **Select hosts that belong to this group**, and select **Apply Changes**.
 6. Open the inventory's **Variables** tab. Under **Ansible Variables**, add:
 
    | Key | Type | Value |
