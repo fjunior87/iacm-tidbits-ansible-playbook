@@ -1,0 +1,33 @@
+pipeline:
+  name: IaCM Ansible Playbook Provisioning
+  identifier: iacm_ansible_playbook_provisioning
+  orgIdentifier: YOUR_ORG_ID
+  projectIdentifier: YOUR_PROJECT_ID
+  tags:
+    tidbit: iacm-ansible
+  stages:
+    - stage:
+        name: Configure Linux Pod
+        identifier: Configure_Linux_Pod
+        type: IACM
+        spec:
+          infrastructure:
+            type: KubernetesDirect
+            spec:
+              connectorRef: YOUR_K8S_CONNECTOR
+              namespace: YOUR_K8S_NAMESPACE
+              os: Linux
+              automountServiceAccountToken: false
+          playbooks:
+            - YOUR_PLAYBOOK_ID
+          inventories:
+            - YOUR_INVENTORY_ID
+          execution:
+            steps:
+              - step:
+                  name: Run Hello World Playbook
+                  identifier: Run_Hello_World_Playbook
+                  type: IACMAnsiblePlugin
+                  spec:
+                    command: run
+                    timeout: 10m

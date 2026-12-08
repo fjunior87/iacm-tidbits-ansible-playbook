@@ -1,0 +1,15 @@
+---
+- name: Configure the Linux target
+  hosts: linux
+  gather_facts: false
+  tasks:
+    - name: Write and read a greeting on the Linux pod over SSH
+      # raw works on the minimal SSH target without Python installed.
+      ansible.builtin.raw: |
+        set -eu
+        printf '%s\n' {{ tidbit_greeting | default('Hello from Harness IaCM and Ansible!') | quote }} > /tmp/iacm-ansible-tidbit.txt
+        cat /tmp/iacm-ansible-tidbit.txt
+      register: greeting
+    - name: Show the remote greeting in the pipeline log
+      ansible.builtin.debug:
+        msg: "{{ greeting.stdout | trim }}"

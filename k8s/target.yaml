@@ -1,0 +1,50 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: iacm-ansible-target
+  labels:
+    app: iacm-ansible-target
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: iacm-ansible-target
+  template:
+    metadata:
+      labels:
+        app: iacm-ansible-target
+    spec:
+      automountServiceAccountToken: false
+      containers:
+        - name: ssh
+          image: lscr.io/linuxserver/openssh-server:10.3_p1-r2-ls243
+          env:
+            - name: USER_NAME
+              value: ansible
+            - name: PASSWORD_ACCESS
+              value: "false"
+            - name: SUDO_ACCESS
+              value: "false"
+            - name: PUBLIC_KEY
+              value: "__SSH_PUBLIC_KEY__"
+          ports:
+            - name: ssh
+              containerPort: 2222
+          readinessProbe:
+            tcpSocket:
+              port: ssh
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: iacm-ansible-target
+  labels:
+    app: iacm-ansible-target
+spec:
+  type: ClusterIP
+  selector:
+    app: iacm-ansible-target
+  ports:
+    - name: ssh
+      port: 2222
+      targetPort: ssh
